@@ -1,0 +1,31 @@
+def atbash_cipher(text):
+    result = []
+
+    for char in text:
+        if char.isalpha():
+            # Check if uppercase or lowercase
+            if char.isupper():
+                # Convert A-Z to Z-A
+                result.append(chr(ord('Z') - (ord(char) - ord('A'))))
+            else:
+                # Convert a-z to z-a
+                result.append(chr(ord('z') - (ord(char) - ord('a'))))
+        else:
+            # Preserve non-alphabetic characters
+            result.append(char)
+
+    return ''.join(result)
+
+
+def main():
+    plaintext = input("Enter the plaintext: ")
+    encrypted = atbash_cipher(plaintext)
+    print("Encrypted:", encrypted)
+
+    # Decrypting back is the same as encrypting
+    decrypted = atbash_cipher(encrypted)
+    print("Decrypted:", decrypted)
+
+
+if __name__ == "__main__":
+    main()
